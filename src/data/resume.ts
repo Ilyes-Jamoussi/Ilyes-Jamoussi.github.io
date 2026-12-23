@@ -133,9 +133,9 @@ export const experience: readonly ExperienceEntry[] = [
     role: "Cloud Consultant Intern, Professional Services (ProServe)",
     period: "May — Aug 2025",
     bullets: [
-      "Developed an iOS & Android app that replaced paper workflows for 100+ technicians, cutting reporting delays from months to seconds.",
-      "Architected a serverless, offline-first backend on AWS — AppSync with automatic data synchronization — with automatic scaling and high availability, removing all server management for the client.",
-      "Integrated an AI assistant using Claude 3.5 Sonnet on Amazon Bedrock, streamlining field documentation across technicians.",
+      "Delivered a field-service app end-to-end in 4 months as sole engineer, from customer requirements (PR/FAQ) to final live demo.",
+      "Built an offline-first iOS & Android app on a serverless AWS backend, turning end-of-day paper reports into instant submissions.",
+      "Integrated an AI assistant (Claude 3.5 Sonnet on Amazon Bedrock) that drafts structured service reports from technicians' raw notes.",
     ],
     image: {
       src: "/media/aws-architecture.png",
@@ -207,6 +207,18 @@ export const projects: readonly Project[] = [
       caption:
         "Output distribution before vs. after peaking — the peaked basis state is boosted three orders of magnitude",
     },
+  },
+  {
+    name: "KnownQ",
+    tagline: "Reinforcement learning benchmarks with a known optimal solution.",
+    bullets: [
+      "Gymnasium environments built from a chosen optimal action-value function, so an agent's value error and regret are measured exactly.",
+      "Transition-noise and action-gap settings that change the difficulty without changing the optimal policy.",
+      "Finding: Double DQN removes the overestimation of DQN without measurably lowering its regret.",
+    ],
+    metrics: ["1,200 runs", "20 seeds per setting", "Team of 3"],
+    stack: ["Python", "PyTorch", "Gymnasium", "NumPy"],
+    repo: "https://github.com/Ilyes-Jamoussi/knownq-rl-environments",
   },
   {
     name: "MiniGPT",
