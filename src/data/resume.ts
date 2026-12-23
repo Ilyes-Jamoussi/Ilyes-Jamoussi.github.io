@@ -96,7 +96,7 @@ export const site: SiteMeta = {
   description:
     "Software engineering student at Polytechnique Montréal (AI & data science). " +
     "Builds ML systems from scratch in PyTorch and ships them like production software. " +
-    "Ex-AWS intern, hybrid quantum algorithms researcher at Calcul Québec, 3× AWS certified.",
+    "Ex-AWS intern, quantum algorithms researcher at Calcul Québec, 3× AWS certified.",
 };
 
 export const email = "jamoussi.mail@gmail.com";
@@ -112,7 +112,7 @@ export const hero = {
     "PyTorch — and ship them like production software: typed, tested, " +
     "containerized, deployed with CI and live demos.",
   now: [
-    "Researcher, hybrid quantum algorithms @ Calcul Québec",
+    "Sole author of a quantum computing paper (arXiv:2608.11890) @ Calcul Québec",
     "ex-AWS Cloud Consultant Intern (ProServe)",
     "3× AWS certified",
   ],
@@ -121,11 +121,11 @@ export const hero = {
 export const experience: readonly ExperienceEntry[] = [
   {
     org: "Calcul Québec",
-    role: "Researcher, Hybrid Quantum Algorithms",
-    period: "Jun 2026 — present",
+    role: "Quantum Algorithms Researcher, Summer Program",
+    period: "Jun — Sep 2026",
     bullets: [
-      "Selected for a mentored research program in the Quantum Computing Summer Program, with hands-on access to MonarQ — a 24-qubit universal quantum computer — and GPU/CPU high-performance computing clusters.",
-      "Developing hybrid quantum-classical algorithms in Python, integrating quantum circuit execution with classical optimization routines.",
+      "Sole-authored a paper submitted to Quantum (arXiv:2608.11890) proving a limit on the optimization of peaked quantum circuits.",
+      "Ran 18,000+ optimizations under a preregistered protocol; released code and data reproducing 311 reported numbers.",
     ],
   },
   {
@@ -148,20 +148,27 @@ export const experience: readonly ExperienceEntry[] = [
   },
   {
     org: "Polytechnique Montréal",
-    role: "Teaching Assistant, Data Structures & Algorithms",
-    period: "Jan — Apr 2025",
+    role: "Team Lead, Peer Tutoring",
+    period: "May 2025 — Sep 2026",
     bullets: [
-      "Guided students implementing data structures in Java — hash maps, AVL trees — while ensuring optimal Big-O complexity.",
-      "Taught algorithms in sorting, graph theory, and dynamic programming, including Bellman-Ford and Rabin-Karp.",
+      "Authored the program's first official Tutor Guide, adopted for all tutors starting Fall 2026, codifying academic-integrity standards.",
+      "Led recruitment for a team of about 20 tutors, interviewing candidates and defining the criteria used to evaluate teaching ability.",
     ],
   },
   {
-    org: "Polytechnique Montréal — Student Services",
-    role: "Team Lead, Peer Tutoring",
-    period: "May 2025 — present",
+    org: "Polytechnique Montréal",
+    role: "Peer Tutor",
+    period: "Oct 2024 — Apr 2025",
     bullets: [
-      "Authored the program's first official Tutor Guide, adopted for all tutors starting Fall 2026 and codifying academic-integrity standards.",
-      "Led tutor recruitment; as peer tutor (Oct 2024 — Apr 2025), tutored data structures & algorithms, probability & statistics, linear algebra, discrete mathematics, and design patterns.",
+      "Tutored Linear Algebra, Probability & Statistics, Discrete Mathematics, Data Structures & Algorithms and Design Patterns.",
+    ],
+  },
+  {
+    org: "Polytechnique Montréal",
+    role: "Teaching Assistant, Data Structures & Algorithms",
+    period: "Jan — Apr 2025",
+    bullets: [
+      "Taught weekly sessions on algorithm design and analysis to about 80 students across both lab sections.",
     ],
   },
 ] as const;
@@ -172,8 +179,8 @@ export const extracurriculars: readonly ExperienceEntry[] = [
     role: "Consultant, CCGP (AOTC Program)",
     period: "Jan — Apr 2025",
     bullets: [
-      "Designed a RAG-powered chatbot for a 10,000+ document portal, reducing navigation time by 75% for 1,000+ users.",
-      "Recommended an AI workflow automation and implementation roadmap, reducing repetitive work by 2+ hours daily per employee.",
+      "Designed a RAG-powered chatbot for a 10,000+ document portal, projected to cut navigation time by 75% for 1,000+ users.",
+      "Recommended an AI workflow automation roadmap, projected to save 2+ hours daily per employee on repetitive tasks.",
     ],
   },
   {
@@ -181,7 +188,7 @@ export const extracurriculars: readonly ExperienceEntry[] = [
     role: "Event Manager",
     period: "Jan — Dec 2024",
     bullets: [
-      "Orchestrated AI events — hackathons, learnathons, and expert panels — engaging 200+ students per event.",
+      "Organized AI hackathons, learnathons and expert panels, engaging 200+ students per event.",
       "Secured partnerships with 8 tech sponsors, generating $15,000+ in funding within 6 months.",
     ],
   },
@@ -209,7 +216,7 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    name: "KnownQ",
+    name: "RL Environments with Known Optimal Q-Values",
     tagline: "Reinforcement learning benchmarks with a known optimal solution.",
     bullets: [
       "Gymnasium environments built from a chosen optimal action-value function, so an agent's value error and regret are measured exactly.",
@@ -218,7 +225,19 @@ export const projects: readonly Project[] = [
     ],
     metrics: ["1,200 runs", "20 seeds per setting", "Team of 3"],
     stack: ["Python", "PyTorch", "Gymnasium", "NumPy"],
-    repo: "https://github.com/Ilyes-Jamoussi/knownq-rl-environments",
+    repo: "https://github.com/Ilyes-Jamoussi/rl-environments-known-optimal-q-values",
+  },
+  {
+    name: "Predicting CRISPR Knockdown Effects",
+    tagline: "Predicting how genes respond to a knockdown, across cell lines.",
+    bullets: [
+      "Predicts the gene expression response of a cell line to a CRISPR knockdown from the responses measured in other cell lines.",
+      "Stacked ensemble in two stages: kernel ridge, a low-rank Gaussian model and a neural network, then a second network and gradient-boosted trees.",
+      "Cross-validation that mirrors the test setting, with a test checking that no prediction depends on held-out responses.",
+    ],
+    metrics: ["0.66 Pearson correlation", "0.44 baseline"],
+    stack: ["Python", "PyTorch", "LightGBM", "scikit-learn"],
+    repo: "https://github.com/Ilyes-Jamoussi/predicting-crispr-knockdown-effects",
   },
   {
     name: "MiniGPT",
@@ -237,27 +256,6 @@ export const projects: readonly Project[] = [
       settings: "temperature 0.8 · top-k 50 · top-p 0.95",
       prompt: "Once upon a time",
       text: "Once upon a time, there was a little girl named Lily. She loved to play outside in the park. One day, she saw a big, juicy apple on a tree. She picked it up and ate it all up.",
-    },
-  },
-  {
-    name: "MailGuard AI",
-    tagline: "Transformer spam detection, every layer hand-built.",
-    bullets: [
-      "Encoder-only Transformer in PyTorch — padding-masked multi-head attention, sinusoidal positional encoding, masked mean pooling — implemented entirely from scratch.",
-      "Custom 30K-token vocabulary built from the training split only; class-weighted loss on stratified splits.",
-      "97.0% accuracy and 0.95 spam F1 on the SpamAssassin corpus.",
-    ],
-    metrics: ["97.0% accuracy", "0.95 spam F1", "10.9M parameters"],
-    stack: ["PyTorch", "Streamlit"],
-    repo: "https://github.com/Ilyes-Jamoussi/mailguard-ai",
-    demo: "https://mailguard-ai.streamlit.app",
-    confusionMatrix: {
-      classes: ["ham", "spam"],
-      rows: [
-        [600, 16],
-        [10, 238],
-      ],
-      caption: "Confusion matrix — 864 unseen test emails",
     },
   },
   {
@@ -280,6 +278,27 @@ export const projects: readonly Project[] = [
     ],
     repo: "https://github.com/Ilyes-Jamoussi/cross-platform-multiplayer-game",
     demo: "https://ilyes-jamoussi.github.io/cross-platform-multiplayer-game/",
+  },
+  {
+    name: "MailGuard AI",
+    tagline: "Transformer spam detection, every layer hand-built.",
+    bullets: [
+      "Encoder-only Transformer in PyTorch — padding-masked multi-head attention, sinusoidal positional encoding, masked mean pooling — implemented entirely from scratch.",
+      "Custom 30K-token vocabulary built from the training split only; class-weighted loss on stratified splits.",
+      "97.0% accuracy and 0.95 spam F1 on the SpamAssassin corpus.",
+    ],
+    metrics: ["97.0% accuracy", "0.95 spam F1", "10.9M parameters"],
+    stack: ["PyTorch", "Streamlit"],
+    repo: "https://github.com/Ilyes-Jamoussi/mailguard-ai",
+    demo: "https://mailguard-ai.streamlit.app",
+    confusionMatrix: {
+      classes: ["ham", "spam"],
+      rows: [
+        [600, 16],
+        [10, 238],
+      ],
+      caption: "Confusion matrix — 864 unseen test emails",
+    },
   },
   {
     name: "AVR Robot",
@@ -334,35 +353,36 @@ export const certifications: readonly Certification[] = [
 
 export const skills: readonly SkillGroup[] = [
   {
-    label: "ML & Data",
+    label: "Programming",
+    items: ["Python", "TypeScript", "Java", "C++", "SQL"],
+  },
+  {
+    label: "Machine Learning",
     items: [
-      "Python",
       "PyTorch",
+      "scikit-learn",
+      "LightGBM",
+      "Gymnasium",
       "PennyLane",
       "Transformers",
-      "scikit-learn",
-      "Pandas",
       "NumPy",
-      "SQL",
+      "Pandas",
     ],
   },
   {
-    label: "MLOps & Engineering",
+    label: "Cloud & Tools",
     items: [
+      "AWS (Bedrock, Lambda, DynamoDB, EC2)",
       "Docker",
       "FastAPI",
-      "GitHub Actions CI/CD",
+      "GitHub Actions",
       "pytest",
-      "AWS (Bedrock, EC2)",
-      "C++",
-      "Java",
-      "TypeScript",
       "React",
       "Node.js",
     ],
   },
   {
-    label: "Spoken",
+    label: "Languages",
     items: ["English (fluent)", "French (native)", "Arabic (native)"],
   },
 ] as const;
