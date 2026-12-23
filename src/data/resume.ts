@@ -47,15 +47,6 @@ export interface GenerationSample {
   readonly text: string;
 }
 
-export interface ConfusionMatrix {
-  readonly classes: readonly [string, string];
-  readonly rows: readonly [
-    readonly [number, number],
-    readonly [number, number],
-  ];
-  readonly caption: string;
-}
-
 export interface Project {
   readonly name: string;
   readonly tagline: string;
@@ -66,7 +57,6 @@ export interface Project {
   readonly demo?: string;
   readonly video?: ProjectVideo;
   readonly sample?: GenerationSample;
-  readonly confusionMatrix?: ConfusionMatrix;
   readonly diagram?: "minigpt-pipeline";
   readonly image?: EntryImage;
 }
@@ -278,27 +268,6 @@ export const projects: readonly Project[] = [
     ],
     repo: "https://github.com/Ilyes-Jamoussi/cross-platform-multiplayer-game",
     demo: "https://ilyes-jamoussi.github.io/cross-platform-multiplayer-game/",
-  },
-  {
-    name: "MailGuard AI",
-    tagline: "Transformer spam detection, every layer hand-built.",
-    bullets: [
-      "Encoder-only Transformer in PyTorch — padding-masked multi-head attention, sinusoidal positional encoding, masked mean pooling — implemented entirely from scratch.",
-      "Custom 30K-token vocabulary built from the training split only; class-weighted loss on stratified splits.",
-      "97.0% accuracy and 0.95 spam F1 on the SpamAssassin corpus.",
-    ],
-    metrics: ["97.0% accuracy", "0.95 spam F1", "10.9M parameters"],
-    stack: ["PyTorch", "Streamlit"],
-    repo: "https://github.com/Ilyes-Jamoussi/mailguard-ai",
-    demo: "https://mailguard-ai.streamlit.app",
-    confusionMatrix: {
-      classes: ["ham", "spam"],
-      rows: [
-        [600, 16],
-        [10, 238],
-      ],
-      caption: "Confusion matrix — 864 unseen test emails",
-    },
   },
   {
     name: "AVR Robot",
