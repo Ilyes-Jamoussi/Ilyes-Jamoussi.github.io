@@ -17,11 +17,28 @@ export interface ContactLink {
   readonly external: boolean;
 }
 
+export interface EntryImage {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+  readonly alt: string;
+  readonly caption: string;
+}
+
 export interface ExperienceEntry {
   readonly org: string;
   readonly role: string;
   readonly period: string;
   readonly bullets: readonly string[];
+  readonly image?: EntryImage;
+}
+
+export interface ProjectVideo {
+  readonly src: string;
+  readonly poster: string;
+  readonly width: number;
+  readonly height: number;
+  readonly label: string;
 }
 
 export interface Project {
@@ -31,6 +48,9 @@ export interface Project {
   readonly stack: readonly string[];
   readonly repo: string;
   readonly demo?: string;
+  readonly video?: ProjectVideo;
+  readonly diagram?: "minigpt-pipeline";
+  readonly image?: EntryImage;
 }
 
 export interface EducationEntry {
@@ -89,6 +109,13 @@ export const experience: readonly ExperienceEntry[] = [
       "Built an offline-first iOS & Android app on a serverless AWS backend, turning end-of-day paper reports into instant submissions.",
       "Integrated an AI assistant (Claude 3.5 Sonnet on Amazon Bedrock) that drafts structured service reports from technicians' raw notes.",
     ],
+    image: {
+      src: "/media/aws-architecture.png",
+      width: 750,
+      height: 780,
+      alt: "AWS architecture diagram: a cross-platform mobile app using Amplify DataStore with local SQLite storage syncs over a GraphQL API to AWS AppSync, with Cognito for authentication, S3 and DynamoDB for storage, and Lambda functions calling Amazon Bedrock and Amazon Location Service.",
+      caption: "Architecture of the serverless backend",
+    },
   },
   {
     org: "Polytechnique Montréal",
@@ -168,6 +195,13 @@ export const projects: readonly Project[] = [
     ],
     stack: ["Python", "PennyLane", "NumPy"],
     repo: "https://github.com/Ilyes-Jamoussi/peaked-circuits-pennylane",
+    image: {
+      src: "/media/peaked-circuits-distribution.png",
+      width: 900,
+      height: 600,
+      alt: "Sorted output distributions of the random circuit alone and with optimized peaking layers",
+      caption: "Output distribution before and after peaking",
+    },
   },
   {
     name: "MiniGPT",
@@ -179,6 +213,7 @@ export const projects: readonly Project[] = [
     stack: ["Python", "PyTorch", "FastAPI", "Docker"],
     repo: "https://github.com/Ilyes-Jamoussi/minigpt-llm",
     demo: "https://minigpt-llm.streamlit.app",
+    diagram: "minigpt-pipeline",
   },
   {
     name: "Poly Arena",
@@ -200,6 +235,14 @@ export const projects: readonly Project[] = [
     ],
     stack: ["C++", "AVR"],
     repo: "https://github.com/Ilyes-Jamoussi/AVR-Microcontroller-Robot",
+    video: {
+      src: "/media/avr-robot.mp4",
+      poster: "/media/avr-robot-poster.jpg",
+      width: 576,
+      height: 720,
+      label:
+        "Demo loop: the robot follows the black line course and navigates an intersection",
+    },
   },
 ] as const;
 

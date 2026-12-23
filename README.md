@@ -4,7 +4,7 @@
 
 Personal site of [Ilyes Jamoussi](https://ilyes-jamoussi.github.io) — statically
 generated, deployed on GitHub Pages. Client-side JavaScript is limited to a
-~20-line theme toggle.
+~20-line theme toggle and a reduced-motion guard for the demo videos.
 
 ## Stack
 
@@ -58,7 +58,9 @@ lint → typecheck → build → deploy to GitHub Pages via `actions/deploy-page
   `focus-visible` styles, WCAG AA contrast in both themes,
   `prefers-reduced-motion` respected.
 - Static HTML with inlined CSS, self-hosted subset fonts, no third-party
-  requests.
+  requests. Demo media is compressed (H.264, sub-600 KB) and lazy where
+  possible; users with `prefers-reduced-motion` get paused videos with
+  controls.
 
 ## License
 
