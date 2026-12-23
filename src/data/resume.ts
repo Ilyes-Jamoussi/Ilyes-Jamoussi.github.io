@@ -17,48 +17,20 @@ export interface ContactLink {
   readonly external: boolean;
 }
 
-export interface EntryImage {
-  readonly src: string;
-  readonly width: number;
-  readonly height: number;
-  readonly alt: string;
-  readonly caption: string;
-}
-
 export interface ExperienceEntry {
   readonly org: string;
   readonly role: string;
   readonly period: string;
   readonly bullets: readonly string[];
-  readonly image?: EntryImage;
-}
-
-export interface ProjectVideo {
-  readonly src: string;
-  readonly poster: string;
-  readonly width: number;
-  readonly height: number;
-  readonly label: string;
-}
-
-export interface GenerationSample {
-  readonly settings: string;
-  readonly prompt: string;
-  readonly text: string;
 }
 
 export interface Project {
   readonly name: string;
   readonly tagline: string;
   readonly bullets: readonly string[];
-  readonly metrics: readonly string[];
   readonly stack: readonly string[];
   readonly repo: string;
   readonly demo?: string;
-  readonly video?: ProjectVideo;
-  readonly sample?: GenerationSample;
-  readonly diagram?: "minigpt-pipeline";
-  readonly image?: EntryImage;
 }
 
 export interface EducationEntry {
@@ -84,9 +56,8 @@ export const site: SiteMeta = {
   url: "https://ilyes-jamoussi.github.io",
   title: "Ilyes Jamoussi — Software Engineering, Polytechnique Montréal",
   description:
-    "Software engineering student at Polytechnique Montréal (AI & data science). " +
-    "Builds ML systems from scratch in PyTorch and ships them like production software. " +
-    "Ex-AWS intern, quantum algorithms researcher at Calcul Québec, 3× AWS certified.",
+    "Software engineering student at Polytechnique Montréal, AI & data science concentration. " +
+    "Machine learning projects, research and software engineering experience.",
 };
 
 export const email = "jamoussi.mail@gmail.com";
@@ -96,16 +67,7 @@ export const sourceRepo =
   "https://github.com/Ilyes-Jamoussi/Ilyes-Jamoussi.github.io";
 
 export const hero = {
-  kicker: "Software engineering · Polytechnique Montréal",
-  lede:
-    "I build ML systems from scratch — GPT and Transformer architectures in raw " +
-    "PyTorch — and ship them like production software: typed, tested, " +
-    "containerized, deployed with CI and live demos.",
-  now: [
-    "Sole author of a quantum computing paper (arXiv:2608.11890) @ Calcul Québec",
-    "ex-AWS Cloud Consultant Intern (ProServe)",
-    "3× AWS certified",
-  ],
+  kicker: "Software Engineering · Polytechnique Montréal",
 } as const;
 
 export const experience: readonly ExperienceEntry[] = [
@@ -127,14 +89,6 @@ export const experience: readonly ExperienceEntry[] = [
       "Built an offline-first iOS & Android app on a serverless AWS backend, turning end-of-day paper reports into instant submissions.",
       "Integrated an AI assistant (Claude 3.5 Sonnet on Amazon Bedrock) that drafts structured service reports from technicians' raw notes.",
     ],
-    image: {
-      src: "/media/aws-architecture.png",
-      width: 750,
-      height: 780,
-      alt: "AWS architecture diagram: a cross-platform mobile app using Amplify DataStore with local SQLite storage syncs over a GraphQL API to AWS AppSync, with Cognito for authentication, S3 and DynamoDB for storage, and Lambda functions calling Amazon Bedrock and Amazon Location Service.",
-      caption:
-        "Serverless backend — offline-first sync (AppSync) · Lambda · Bedrock · Location Service",
-    },
   },
   {
     org: "Polytechnique Montréal",
@@ -186,107 +140,66 @@ export const extracurriculars: readonly ExperienceEntry[] = [
 
 export const projects: readonly Project[] = [
   {
-    name: "Peaked Circuits",
-    tagline: "A quantum-advantage paper, reproduced number for number.",
-    bullets: [
-      "Reproduction of Aaronson & Zhang (arXiv:2404.14493), Section 3: 1D brick-wall circuits — 40 Haar-random layers followed by 10 variational SU(4) layers trained to concentrate the output distribution on a single basis state.",
-      "Peak weight maximized with batched Adam restarts, step-decay learning rate and early stopping; every run is fully seeded and the saved artifact rebuilds the exact circuit.",
-      "Reaches peak weight 0.2024 at 12 qubits against the paper's reported ~0.2, boosting the peaked string three orders of magnitude above the 2⁻¹² baseline.",
-    ],
-    metrics: ["δ = 0.2024 (paper: ~0.2)", "12 qubits · 50 layers", "CI-tested"],
-    stack: ["PennyLane", "NumPy", "SciPy"],
-    repo: "https://github.com/Ilyes-Jamoussi/peaked-circuits-pennylane",
-    image: {
-      src: "/media/peaked-circuits-distribution.png",
-      width: 900,
-      height: 600,
-      alt: "Sorted output distributions of the random circuit alone and with optimized peaking layers",
-      caption:
-        "Output distribution before vs. after peaking — the peaked basis state is boosted three orders of magnitude",
-    },
-  },
-  {
     name: "RL Environments with Known Optimal Q-Values",
     tagline: "Reinforcement learning benchmarks with a known optimal solution.",
     bullets: [
-      "Gymnasium environments built from a chosen optimal action-value function, so an agent's value error and regret are measured exactly.",
-      "Transition-noise and action-gap settings that change the difficulty without changing the optimal policy.",
+      "Gymnasium environments built by inverting the Bellman optimality equation, so an agent's errors are measured exactly.",
       "Finding: Double DQN removes the overestimation of DQN without measurably lowering its regret.",
     ],
-    metrics: ["1,200 runs", "20 seeds per setting", "Team of 3"],
-    stack: ["Python", "PyTorch", "Gymnasium", "NumPy"],
+    stack: ["Python", "PyTorch", "Gymnasium"],
     repo: "https://github.com/Ilyes-Jamoussi/rl-environments-known-optimal-q-values",
   },
   {
     name: "Predicting CRISPR Knockdown Effects",
     tagline: "Predicting how genes respond to a knockdown, across cell lines.",
     bullets: [
-      "Predicts the gene expression response of a cell line to a CRISPR knockdown from the responses measured in other cell lines.",
-      "Stacked ensemble in two stages: kernel ridge, a low-rank Gaussian model and a neural network, then a second network and gradient-boosted trees.",
-      "Cross-validation that mirrors the test setting, with a test checking that no prediction depends on held-out responses.",
+      "Stacked ensemble of neural networks and gradient-boosted trees.",
+      "50% above the baseline (0.44 to 0.66 Pearson correlation) under leakage-free cross-validation.",
     ],
-    metrics: ["0.66 Pearson correlation", "0.44 baseline"],
-    stack: ["Python", "PyTorch", "LightGBM", "scikit-learn"],
+    stack: ["Python", "PyTorch", "LightGBM"],
     repo: "https://github.com/Ilyes-Jamoussi/predicting-crispr-knockdown-effects",
   },
   {
-    name: "MiniGPT",
-    tagline: "A GPT built from scratch, down to the tokenizer.",
+    name: "Peaked Circuits",
+    tagline: "A quantum-advantage paper, reproduced.",
     bullets: [
-      "Decoder-only GPT in pure PyTorch — causal multi-head attention, learned positional embeddings, weight tying — with no nn.Transformer and no pretrained weights.",
-      "Byte-level BPE tokenizer (8,192-token vocabulary) trained on the train split only; 13.9M parameters trained on TinyStories to 5.32 validation perplexity.",
-      "Token-streaming inference over FastAPI (server-sent events), Dockerized, with CI running pytest, ruff, and mypy.",
+      "PennyLane reproduction of the peaked-circuit construction of Aaronson & Zhang (arXiv:2404.14493).",
+      "Reaches a peak weight of 0.2024 at 12 qubits, against the paper's reported 0.2.",
     ],
-    metrics: ["13.9M parameters", "5.32 val perplexity"],
-    stack: ["PyTorch", "FastAPI", "Docker", "Streamlit"],
+    stack: ["Python", "PennyLane", "NumPy"],
+    repo: "https://github.com/Ilyes-Jamoussi/peaked-circuits-pennylane",
+  },
+  {
+    name: "MiniGPT",
+    tagline: "A GPT language model built from scratch.",
+    bullets: [
+      "Implemented and trained in PyTorch, including attention layers and a BPE tokenizer.",
+      "Served as a streaming API with a live demo.",
+    ],
+    stack: ["Python", "PyTorch", "FastAPI", "Docker"],
     repo: "https://github.com/Ilyes-Jamoussi/minigpt-llm",
     demo: "https://minigpt-llm.streamlit.app",
-    diagram: "minigpt-pipeline",
-    sample: {
-      settings: "temperature 0.8 · top-k 50 · top-p 0.95",
-      prompt: "Once upon a time",
-      text: "Once upon a time, there was a little girl named Lily. She loved to play outside in the park. One day, she saw a big, juicy apple on a tree. She picked it up and ate it all up.",
-    },
   },
   {
     name: "Poly Arena",
-    tagline: "Cross-platform multiplayer tactics game.",
+    tagline: "Real-time cross-platform multiplayer game.",
     bullets: [
-      "Cross-platform multiplayer tactics game — Angular web, Flutter mobile, and Electron desktop clients driven by one authoritative NestJS + Socket.IO server (MongoDB, Firebase Auth); 4 game modes, visual map editor, AI players.",
-      "980+ unit tests (Jest & Jasmine), all passing in a GitHub Actions pipeline that tests, lints, and builds on every push.",
-      "Team project of 6 at Polytechnique — top contributor with 283 of 545 commits; led the Angular client and core server gateways.",
+      "One authoritative game server (NestJS, Socket.IO) driving web, mobile and desktop clients in real time.",
+      "Team of 6: top contributor with 283 of 545 commits, and 980+ unit tests passing in CI.",
     ],
-    metrics: ["980+ unit tests", "3 platforms, 1 server"],
-    stack: [
-      "Angular",
-      "NestJS",
-      "Socket.IO",
-      "Flutter",
-      "Electron",
-      "TypeScript",
-      "MongoDB",
-    ],
+    stack: ["TypeScript", "NestJS", "Angular", "Flutter"],
     repo: "https://github.com/Ilyes-Jamoussi/cross-platform-multiplayer-game",
     demo: "https://ilyes-jamoussi.github.io/cross-platform-multiplayer-game/",
   },
   {
     name: "AVR Robot",
-    tagline: "Autonomous navigation in bare-metal C++.",
+    tagline: "Autonomous line-following robot in bare-metal C++.",
     bullets: [
-      "Autonomous line-following robot in bare-metal C++ on an AVR ATmega324PA — self-localizes by matching its recorded move sequence against known route signatures and stops 10 cm from target posts.",
-      "Register-level PWM motor control, infrared sensing, I2C EEPROM persistence, and UART reporting — no Arduino, no HAL.",
+      "Locates itself on the course and stops 10 cm from target posts.",
+      "Register-level motor control, infrared sensing and UART on an AVR ATmega324PA, with no Arduino library.",
     ],
-    metrics: [],
     stack: ["C++", "AVR"],
     repo: "https://github.com/Ilyes-Jamoussi/AVR-Microcontroller-Robot",
-    video: {
-      src: "/media/avr-robot.mp4",
-      poster: "/media/avr-robot-poster.jpg",
-      width: 576,
-      height: 720,
-      label:
-        "Demo loop: the robot follows the black line course and navigates an intersection",
-    },
   },
 ] as const;
 

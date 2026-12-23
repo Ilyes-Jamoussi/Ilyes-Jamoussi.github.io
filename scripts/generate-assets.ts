@@ -102,7 +102,7 @@ const ogNode = el(
           textTransform: "uppercase",
         },
       },
-      "Software engineering · Polytechnique Montréal",
+      "Software Engineering · Polytechnique Montréal",
     ),
     el(
       "div",
@@ -117,19 +117,6 @@ const ogNode = el(
         },
       },
       "Ilyes Jamoussi",
-    ),
-    el(
-      "div",
-      {
-        style: {
-          color: secondary,
-          fontSize: 34,
-          marginTop: 32,
-          lineHeight: 1.4,
-          maxWidth: 900,
-        },
-      },
-      "ML systems built from scratch in PyTorch — shipped like production software.",
     ),
   ),
   el(

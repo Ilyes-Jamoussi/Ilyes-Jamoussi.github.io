@@ -1,7 +1,5 @@
 ---
-import DemoVideo from "../components/DemoVideo.astro";
 import ExtLink from "../components/ExtLink.astro";
-import PipelineDiagram from "../components/PipelineDiagram.astro";
 import {
   certifications,
   education,
@@ -22,10 +20,6 @@ import Base from "../layouts/Base.astro";
     <div class="container">
       <p class="kicker">{hero.kicker}</p>
       <h1>Ilyes Jamoussi</h1>
-      <p class="lede">{hero.lede}</p>
-      <ul class="now-list">
-        {hero.now.map((item) => <li>{item}</li>)}
-      </ul>
       <div class="hero-links">
         <ExtLink href={github}>GitHub</ExtLink>
         <ExtLink href={linkedin}>LinkedIn</ExtLink>
@@ -35,7 +29,7 @@ import Base from "../layouts/Base.astro";
   </section>
 
   <section id="projects" class="section" aria-labelledby="projects-title">
-    <div class="container container--wide">
+    <div class="container">
       <h2 class="section-title" id="projects-title">Selected projects</h2>
       <ol class="projects">
         {
@@ -57,47 +51,8 @@ import Base from "../layouts/Base.astro";
                     <li>{bullet}</li>
                   ))}
                 </ul>
-                {project.sample && (
-                  <figure class="sample">
-                    <blockquote class="sample-text">
-                      “{project.sample.text}”
-                    </blockquote>
-                    <figcaption class="sample-caption">
-                      prompt “{project.sample.prompt}” ·{" "}
-                      {project.sample.settings}
-                    </figcaption>
-                  </figure>
-                )}
-                <p class="project-meta">
-                  {project.metrics.length > 0 && (
-                    <span class="project-metrics">
-                      {project.metrics.join(" · ")}
-                    </span>
-                  )}
-                  <span class="project-stack">{project.stack.join(" · ")}</span>
-                </p>
+                <p class="project-stack">{project.stack.join(" · ")}</p>
               </div>
-              {(project.video ?? project.diagram ?? project.image) && (
-                <div class="project-media">
-                  {project.video && <DemoVideo video={project.video} />}
-                  {project.diagram === "minigpt-pipeline" && (
-                    <PipelineDiagram />
-                  )}
-                  {project.image && (
-                    <figure class="entry-figure">
-                      <img
-                        src={project.image.src}
-                        width={project.image.width}
-                        height={project.image.height}
-                        alt={project.image.alt}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <figcaption>{project.image.caption}</figcaption>
-                    </figure>
-                  )}
-                </div>
-              )}
             </li>
           ))
         }
@@ -121,19 +76,6 @@ import Base from "../layouts/Base.astro";
                     <li>{bullet}</li>
                   ))}
                 </ul>
-                {entry.image && (
-                  <figure class="entry-figure">
-                    <img
-                      src={entry.image.src}
-                      width={entry.image.width}
-                      height={entry.image.height}
-                      alt={entry.image.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <figcaption>{entry.image.caption}</figcaption>
-                  </figure>
-                )}
               </div>
             </article>
           ))
@@ -232,8 +174,8 @@ import Base from "../layouts/Base.astro";
     <div class="container">
       <h2 class="section-title" id="contact-title">Contact</h2>
       <p class="contact-lede">
-        I’m looking for software engineering and machine learning internships.
-        The fastest way to reach me is email.
+        Open to machine learning and software engineering internships for summer
+        2027.
       </p>
       <ul class="contact-links">
         <li>
